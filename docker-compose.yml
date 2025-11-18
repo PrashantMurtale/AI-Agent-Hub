@@ -1,0 +1,23 @@
+version: '3.9'
+
+services:
+  api:
+    build: ./docker
+    environment:
+      ENABLE_MOCK_SEARCH: ${ENABLE_MOCK_SEARCH:-1}
+      USE_GEMINI: ${USE_GEMINI:-1}
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      GOOGLE_CSE_KEY: ${GOOGLE_CSE_KEY:-}
+      GOOGLE_CSE_CX: ${GOOGLE_CSE_CX:-}
+      SEARCH_TIMEOUT: ${SEARCH_TIMEOUT:-6}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_BASE: "http://localhost:8000"

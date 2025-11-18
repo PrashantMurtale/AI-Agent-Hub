@@ -1,0 +1,9 @@
+This is a sample local knowledge file about AI agent architectures.
+
+Google recently announced several efficiency and multimodal reasoning updates.
+This project demonstrates a small multi-agent architecture: SearchAgent, KnowledgeAgent, TaskAgent.
+
+The KnowledgeAgent uses TF-IDF vectorization and cosine similarity to retrieve relevant context.
+You can add more .txt files in this folder and they will automatically be indexed.
+
+Gemini is used for summarization and task generation when USE_GEMINI=1 and GEMINI_API_KEY is provided.
